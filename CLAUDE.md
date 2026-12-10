@@ -8,7 +8,7 @@ Wehentracker: eine einfache Webseite, die wie eine Stoppuhr Wehen und Pausen erf
 
 ## Regeln
 
-- Sprache: Deutsch ist Standard, Englisch ist als Übersetzung umschaltbar (Umschalter „DE | EN“ mit ISO-Kürzeln oben rechts, Wahl in `localStorage` unter `wehentracker.lang`).
+- Sprache: Deutsch unter `/`, Englisch unter `/en/`. Die Sprache ergibt sich aus `<html lang>`. Der Umschalter „DE | EN“ (ISO-Kürzel) besteht aus echten Links zwischen beiden URLs; nur außerhalb von github.io (z. B. Vorschau) schaltet er im Dokument um.
 - Alle Texte stehen im Wörterbuch `T` (`de` und `en`) im Script; statische Elemente tragen `data-t="schlüssel"`. Neue Texte immer in beiden Sprachen anlegen, nie fest ins HTML oder JS schreiben.
 - Es ist eine Webseite, keine Smartphone-App. Trotzdem gilt **mobile first**: zuerst für schmale Handys (ab 320 px) gestalten, dann für größere Bildschirme.
 - Am Handy nichts nebeneinander quetschen. Lieber untereinander stapeln.
@@ -32,12 +32,14 @@ Wehentracker: eine einfache Webseite, die wie eine Stoppuhr Wehen und Pausen erf
 
 ## Deployment
 
-- GitHub Pages über `.github/workflows/pages.yml`: jeder Push auf `main` veröffentlicht die Seite. Veröffentlicht werden nur die Seitendateien: `index.html`, `icon.svg`, `apple-touch-icon.png`, `og.png`, `robots.txt`, `sitemap.xml` (README, CLAUDE.md und `.github` nicht).
-- Kommen weitere Dateien für die Seite dazu (z. B. Icons), müssen sie im Workflow in `_site/` kopiert werden.
+- GitHub Pages über `.github/workflows/pages.yml`: jeder Push auf `main` veröffentlicht die Seite.
+- Der Workflow ruft `python3 build.py` auf (nur Standardbibliothek). Es baut `_site/` mit `index.html` (Deutsch) und `en/index.html` (Englisch: Head, Canonical, JSON-LD und statische `data-t`-Texte aus `T.en`) und kopiert `icon.svg`, `apple-touch-icon.png`, `og.png`, `robots.txt`, `sitemap.xml`.
+- Neue Seitendateien in `ASSETS` in `build.py` eintragen. `index.html` ist die einzige Quelle; `en/` nie von Hand pflegen.
+- Lokal testen: `python3 build.py` und `_site/` ansehen (`_site/` steht in `.gitignore`).
 
 ## Suchmaschinen (SEO)
 
-- `<head>` enthält Titel, Beschreibung, Canonical-URL, Open-Graph-Tags und JSON-LD (WebApplication + FAQPage). Bei inhaltlichen Änderungen Beschreibung, FAQ-Abschnitt „Über den Wehentracker“ und JSON-LD synchron halten.
+- `<head>` enthält Titel, Beschreibung, Canonical-URL, hreflang (de, en, x-default), Open-Graph-Tags und JSON-LD (WebApplication + FAQPage). Die englischen Gegenstücke stehen in `build.py` (`EN_TITLE`, `EN_DESC`, `en_jsonld`). Bei inhaltlichen Änderungen Beschreibung, FAQ-Abschnitt „Über den Wehentracker“ und JSON-LD synchron halten.
 - Infotext und FAQ stehen auf Deutsch im HTML (für Suchmaschinen) und in beiden Sprachen im Wörterbuch.
 - `lastmod` in `sitemap.xml` bei größeren Änderungen aktualisieren.
 - Keine medizinischen Ratschläge oder Warnungen, auch nicht in der FAQ.

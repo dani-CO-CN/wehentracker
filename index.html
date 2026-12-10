@@ -7,6 +7,9 @@
 <meta name="description" content="Kostenloser Wehentracker im Browser: Wehen per Knopfdruck stoppen, Dauer, Pause und Abstand sehen und den aktuellen Trend ablesen. Ohne App, ohne Anmeldung, ohne Cookies.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://dani-co-cn.github.io/wehentracker/">
+<link rel="alternate" hreflang="de" href="https://dani-co-cn.github.io/wehentracker/">
+<link rel="alternate" hreflang="en" href="https://dani-co-cn.github.io/wehentracker/en/">
+<link rel="alternate" hreflang="x-default" href="https://dani-co-cn.github.io/wehentracker/">
 <meta name="theme-color" content="#c4507a">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -43,9 +46,9 @@ h2{font-size:20px;margin:0 0 12px;font-weight:800}
 .sub{color:var(--mute);margin:0;font-size:15px}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:12px}
 #lang{display:flex;flex:none;border:1px solid var(--line);border-radius:22px;background:var(--card);padding:3px}
-#lang button{min-width:44px;min-height:38px;border:0;border-radius:19px;background:none;color:var(--mute);font:800 14px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;cursor:pointer}
-#lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-#lang button:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+#lang a{display:grid;place-items:center;text-decoration:none;min-width:44px;min-height:38px;border:0;border-radius:19px;background:none;color:var(--mute);font:800 14px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;cursor:pointer}
+#lang a[aria-current=true]{background:var(--ink);color:var(--bg)}
+#lang a:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
 .intro{display:none}@media(min-width:700px){.intro{display:block}}
 .top{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 .clock{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 14px;display:grid;justify-items:center;gap:14px;transition:background .4s}
@@ -110,7 +113,7 @@ button.ghost:disabled{opacity:.45;cursor:default}
 <body>
 <main class="band">
   <header style="margin-bottom:12px">
-    <div class="hd"><h1 data-t="title">Wehentracker</h1><div id="lang" role="group" aria-label="Sprache / Language"><button type="button" data-l="de" lang="de" aria-label="Deutsch">DE</button><button type="button" data-l="en" lang="en" aria-label="English">EN</button></div></div>
+    <div class="hd"><h1 data-t="title">Wehentracker</h1><div id="lang" role="group" aria-label="Sprache / Language"><a href="./" data-l="de" lang="de" hreflang="de" aria-label="Deutsch">DE</a><a href="en/" data-l="en" lang="en" hreflang="en" aria-label="English">EN</a></div></div>
     <p class="sub intro" data-t="intro">Tippe auf den Knopf, wenn eine Wehe beginnt, und noch einmal, wenn sie vorbei ist. Die Pause läuft von selbst.</p>
   </header>
 
@@ -176,7 +179,7 @@ button.ghost:disabled{opacity:.45;cursor:default}
 
 <script>
 {
-const KEY='wehentracker.v1',LKEY='wehentracker.lang';
+const KEY='wehentracker.v1';
 const T={
 de:{title:'Wehentracker',doc:'Wehentracker – Wehen-Timer online, kostenlos und ohne App',
 aboutH:'Über den Wehentracker',about1:'Der Wehentracker ist ein einfacher Wehen-Timer für den Browser. Er funktioniert wie eine Stoppuhr: Du tippst einmal, wenn eine Wehe beginnt, und noch einmal, wenn sie vorbei ist. Dauer, Pause und Abstand jeder Wehe werden automatisch notiert.',about2:'Aus den letzten Wehen zeigt die Seite den aktuellen Trend: ob die Wehen länger werden und ob die Abstände kürzer werden. Er läuft auf dem Handy wie am Computer, ohne App, ohne Anmeldung und ohne Cookies.',
@@ -204,7 +207,7 @@ copyT:'Contraction log',dur:'Duration',gap:'Interval',live:'running',
 tEmpty:'After a few contractions you will see here whether they are getting longer and closer together.',tMore:'One more contraction and a trend can be shown.',
 cW:'Contractions',cG:'Intervals',same:'are about the same',longer:'are getting longer',shorter:'are getting shorter',bigger:'are getting longer',
 perH:'Contractions / hr',avgD:'Avg. duration',avgG:'Avg. interval',none:'No contractions recorded yet.',at:t=>t,del:t=>`Delete entry ${t}`,now:'now',few:'Not enough data yet'}};
-let L='de';try{if(localStorage.getItem(LKEY)==='en')L='en'}catch(e){}
+let L=document.documentElement.lang==='en'?'en':'de';
 const t=(k,...a)=>{const v=T[L][k];return typeof v==='function'?v(...a):v};
 let W=[];            // [{s:ms, e:ms|null}]
 const hist=[];       // Schnappschüsse für Rückgängig
@@ -311,8 +314,9 @@ function render(){$('trend').innerHTML=trend();$('stats').innerHTML=stats();$('l
 
 function lang(){document.documentElement.lang=L;document.title=t('doc');
   document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t(el.dataset.t)});
-  $('lang').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L))}
-$('lang').onclick=e=>{const b=e.target.closest('[data-l]');if(!b||b.dataset.l===L)return;L=b.dataset.l;try{localStorage.setItem(LKEY,L)}catch(e){}lang();render()};
+  $('lang').querySelectorAll('a').forEach(b=>b.setAttribute('aria-current',b.dataset.l===L))}
+$('lang').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;if(b.dataset.l===L){e.preventDefault();return}
+  if(/\.github\.io$/.test(location.hostname))return;e.preventDefault();L=b.dataset.l;lang();render()};
 lang();
 const ro=new ResizeObserver(charts);['tl','fd','fa'].forEach(i=>ro.observe($(i)));
 render();

@@ -25,11 +25,9 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      # Nur die Webseite veröffentlichen, nicht README, CLAUDE.md oder .github.
-      - name: Seite zusammenstellen
-        run: |
-          mkdir -p _site
-          cp index.html icon.svg apple-touch-icon.png og.png robots.txt sitemap.xml _site/
+      # Baut _site/ mit / (Deutsch) und /en/ (Englisch); nur Seitendateien, nicht README, CLAUDE.md oder .github.
+      - name: Seite bauen
+        run: python3 build.py
 
       - uses: actions/configure-pages@v5
 
