@@ -10,6 +10,8 @@ Ein einfacher Wehentracker als Webseite, der wie eine Stoppuhr funktioniert. All
 - **Überblick:** Wehen pro Stunde, Ø Dauer und Ø Abstand der letzten 60 Minuten, dazu eine Zeitleiste und Verlaufskurven.
 - **Protokoll:** Beginn, Dauer, Pause (Ende bis nächster Beginn) und Abstand (Beginn bis Beginn). Einträge lassen sich löschen, Schritte rückgängig machen und die Liste kopieren.
 
+**Sprache:** Deutsch oder Englisch, umschaltbar über den Knopf oben rechts. Beim ersten Öffnen richtet sich die Sprache nach dem Browser.
+
 Die Daten liegen im `localStorage` des Browsers unter dem Schlüssel `wehentracker.v1`.
 
 Mobile first, eine Datei, keine Abhängigkeiten außer der Schrift Manrope von Google Fonts.

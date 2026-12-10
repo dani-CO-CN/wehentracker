@@ -8,7 +8,7 @@ Wehentracker: eine einfache Webseite, die wie eine Stoppuhr Wehen und Pausen erf
 
 ## Regeln
 
-- Sprache der Oberfläche und der Texte: Deutsch.
+- Sprache der Oberfläche: Deutsch (Standard) und Englisch, umschaltbar über den Knopf oben rechts. Alle Texte stehen im Wörterbuch `L` im Script (`de` und `en`); neue Texte immer in beiden Sprachen eintragen, nie direkt ins HTML oder JS schreiben. Projekttexte (README, Kommentare, CLAUDE.md) bleiben Deutsch.
 - Es ist eine Webseite, keine Smartphone-App. Trotzdem gilt **mobile first**: zuerst für schmale Handys (ab 320 px) gestalten, dann für größere Bildschirme.
 - Am Handy nichts nebeneinander quetschen. Lieber untereinander stapeln.
 - Aufbau immer in einer Spalte, auch am Desktop (max. 680 px breit): oben der Tracker als eigener Abschnitt, darunter der Trend, dann das Protokoll.
@@ -19,6 +19,7 @@ Wehentracker: eine einfache Webseite, die wie eine Stoppuhr Wehen und Pausen erf
 
 - Gespeichert im `localStorage` unter `wehentracker.v1`: ein Array von `{s, e}` (Start und Ende in Millisekunden, `e` ist `null`, solange eine Wehe läuft).
 - Schlüssel und Format beibehalten oder alte Daten beim Laden umwandeln, damit gespeicherte Protokolle nicht verloren gehen.
+- Die gewählte Sprache liegt unter `wehentracker.lang` (`de` oder `en`). Ohne gespeicherte Wahl gilt die Browsersprache: Deutsch bei `de*`, sonst Englisch.
 
 ## Begriffe und Berechnung
 
