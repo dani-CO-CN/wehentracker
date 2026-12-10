@@ -8,7 +8,7 @@ Wehentracker: eine einfache Webseite, die wie eine Stoppuhr Wehen und Pausen erf
 
 ## Regeln
 
-- Sprache: Deutsch ist Standard, Englisch ist als Übersetzung umschaltbar (Knopf oben rechts, Wahl in `localStorage` unter `wehentracker.lang`).
+- Sprache: Deutsch ist Standard, Englisch ist als Übersetzung umschaltbar (Umschalter „DE | EN“ mit ISO-Kürzeln oben rechts, Wahl in `localStorage` unter `wehentracker.lang`).
 - Alle Texte stehen im Wörterbuch `T` (`de` und `en`) im Script; statische Elemente tragen `data-t="schlüssel"`. Neue Texte immer in beiden Sprachen anlegen, nie fest ins HTML oder JS schreiben.
 - Es ist eine Webseite, keine Smartphone-App. Trotzdem gilt **mobile first**: zuerst für schmale Handys (ab 320 px) gestalten, dann für größere Bildschirme.
 - Am Handy nichts nebeneinander quetschen. Lieber untereinander stapeln.

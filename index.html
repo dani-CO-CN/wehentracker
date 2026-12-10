@@ -27,8 +27,10 @@ h1{font-size:24px;line-height:1.05;margin:0 0 4px;font-weight:800;text-wrap:bala
 h2{font-size:20px;margin:0 0 12px;font-weight:800}
 .sub{color:var(--mute);margin:0;font-size:15px}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:12px}
-#lang{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;cursor:pointer;flex:none}
-#lang:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+#lang{display:flex;flex:none;border:1px solid var(--line);border-radius:22px;background:var(--card);padding:3px}
+#lang button{min-width:44px;min-height:38px;border:0;border-radius:19px;background:none;color:var(--mute);font:800 14px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;cursor:pointer}
+#lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#lang button:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
 .intro{display:none}@media(min-width:700px){.intro{display:block}}
 .top{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 .clock{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 14px;display:grid;justify-items:center;gap:14px;transition:background .4s}
@@ -89,7 +91,7 @@ button.ghost:disabled{opacity:.45;cursor:default}
 <body>
 <main class="band">
   <header style="margin-bottom:12px">
-    <div class="hd"><h1 data-t="title">Wehentracker</h1><button id="lang" type="button" lang="en">English</button></div>
+    <div class="hd"><h1 data-t="title">Wehentracker</h1><div id="lang" role="group" aria-label="Sprache / Language"><button type="button" data-l="de" lang="de" aria-label="Deutsch">DE</button><button type="button" data-l="en" lang="en" aria-label="English">EN</button></div></div>
     <p class="sub intro" data-t="intro">Tippe auf den Knopf, wenn eine Wehe beginnt, und noch einmal, wenn sie vorbei ist. Die Pause läuft von selbst.</p>
   </header>
 
@@ -274,8 +276,8 @@ function render(){$('trend').innerHTML=trend();$('stats').innerHTML=stats();$('l
 
 function lang(){document.documentElement.lang=L;document.title=t('title');
   document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t(el.dataset.t)});
-  const b=$('lang');b.textContent=t('other');b.lang=t('otherLang')}
-$('lang').onclick=()=>{L=L==='de'?'en':'de';try{localStorage.setItem(LKEY,L)}catch(e){}lang();render()};
+  $('lang').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L))}
+$('lang').onclick=e=>{const b=e.target.closest('[data-l]');if(!b||b.dataset.l===L)return;L=b.dataset.l;try{localStorage.setItem(LKEY,L)}catch(e){}lang();render()};
 lang();
 const ro=new ResizeObserver(charts);['tl','fd','fa'].forEach(i=>ro.observe($(i)));
 render();
