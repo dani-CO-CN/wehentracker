@@ -34,7 +34,7 @@ Wehentracker: eine einfache Webseite, die wie eine Stoppuhr Wehen und Pausen erf
 
 - GitHub Pages über `.github/workflows/pages.yml`: jeder Push auf `main` veröffentlicht die Seite.
 - Der Workflow ruft `python3 build.py` auf (nur Standardbibliothek). Es baut `_site/` mit `index.html` (Deutsch) und `en/index.html` (Englisch: Head, Canonical, JSON-LD und statische `data-t`-Texte aus `T.en`) und kopiert `icon.svg`, `apple-touch-icon.png`, `og.png`, `robots.txt`, `sitemap.xml`.
-- Neue Seitendateien in `ASSETS` in `build.py` eintragen. `index.html` ist die einzige Quelle; `en/` nie von Hand pflegen.
+- Neue Seitendateien in `ASSETS` in `build.py` eintragen. Die Google-Search-Console-Datei `google*.html` wird automatisch mitkopiert; nicht löschen, sonst verliert die Search Console die Bestätigung. `index.html` ist die einzige Quelle; `en/` nie von Hand pflegen.
 - Lokal testen: `python3 build.py` und `_site/` ansehen (`_site/` steht in `.gitignore`).
 
 ## Suchmaschinen (SEO)
