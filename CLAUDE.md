@@ -30,6 +30,11 @@ Wehentracker: eine einfache Webseite, die wie eine Stoppuhr Wehen und Pausen erf
 - **Trend:** Durchschnitt der letzten 3 Wehen gegen die 3 davor (bei wenigen Wehen entsprechend weniger). Unter ±10 % gilt als „etwa gleich“.
 - **Überblick:** Werte der letzten 60 Minuten.
 
+## Deployment
+
+- GitHub Pages über `.github/workflows/pages.yml`: jeder Push auf `main` veröffentlicht die Seite. Veröffentlicht wird nur `index.html` (README, CLAUDE.md und `.github` nicht).
+- Kommen weitere Dateien für die Seite dazu (z. B. Icons), müssen sie im Workflow in `_site/` kopiert werden.
+
 ## Prüfen
 
 Nach Layout-Änderungen die Seite mit Beispieldaten in 320 px, 375 px und Desktop-Breite ansehen und darauf achten, dass nichts horizontal überläuft.

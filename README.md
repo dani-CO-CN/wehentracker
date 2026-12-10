@@ -15,3 +15,7 @@ Die Oberfläche ist auf Deutsch (Standard) und Englisch verfügbar, umschaltbar 
 Die Daten liegen im `localStorage` des Browsers unter dem Schlüssel `wehentracker.v1`.
 
 Mobile first, eine Datei, keine externen Abhängigkeiten: keine Google Fonts, keine CDNs, keine Cookies. Es wird nur die Systemschrift verwendet.
+
+## Veröffentlichen
+
+Die Seite wird über GitHub Pages veröffentlicht (`.github/workflows/pages.yml`), automatisch bei jedem Push auf `main`. Einmalig unter **Settings → Pages → Source** „GitHub Actions“ auswählen.
