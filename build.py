@@ -93,6 +93,9 @@ def main():
     (OUT / "en" / "index.html").write_text(build_en(de), encoding="utf-8")
     for a in ASSETS:
         shutil.copy2(ROOT / a, OUT / a)
+    # Google-Search-Console-Bestätigung (google<id>.html) unverändert mitnehmen
+    for g in ROOT.glob("google*.html"):
+        shutil.copy2(g, OUT / g.name)
     print("Gebaut:", ", ".join(str(p.relative_to(OUT)) for p in sorted(OUT.rglob("*")) if p.is_file()))
 
 
