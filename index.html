@@ -104,7 +104,7 @@ button.ghost:disabled{opacity:.45;cursor:default}
       <div class="acts">
         <button class="ghost" id="undo" type="button" disabled>Rückgängig</button>
         <button class="ghost" id="copy" type="button">Kopieren</button>
-        <button class="ghost" id="clear" type="button">Leeren</button>
+        <button class="ghost" id="clear" type="button">Neu starten</button>
       </div>
     </section>
 
@@ -131,11 +131,11 @@ button.ghost:disabled{opacity:.45;cursor:default}
 
 <div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgt">
   <div class="panel">
-    <h2 id="dlgt">Alle Einträge löschen?</h2>
-    <p class="sub" style="margin-bottom:16px">Das Protokoll wird in diesem Browser komplett geleert.</p>
+    <h2 id="dlgt">Neu starten?</h2>
+    <p class="sub" style="margin-bottom:16px">Alle bisherigen Wehen werden gelöscht und das Protokoll beginnt von vorn.</p>
     <div class="row" style="justify-content:flex-end">
       <button class="ghost" id="no" type="button">Abbrechen</button>
-      <button class="ghost" id="yes" type="button" style="background:var(--rose);color:#fff;border-color:var(--rose)">Löschen</button>
+      <button class="ghost" id="yes" type="button" style="background:var(--rose);color:#fff;border-color:var(--rose)">Neu starten</button>
     </div>
   </div>
 </div>
@@ -169,7 +169,7 @@ document.addEventListener('keydown',e=>{if(e.code==='Space'&&!$('dlg').classList
 $('undo').onclick=()=>{if(!hist.length)return;W=JSON.parse(hist.pop());save();render()};
 $('clear').onclick=()=>{$('dlg').classList.add('open');$('no').focus()};
 $('no').onclick=()=>$('dlg').classList.remove('open');
-$('yes').onclick=()=>{act(()=>{W=[]});$('dlg').classList.remove('open');toast('Protokoll geleert. „Rückgängig“ holt es zurück.')};
+$('yes').onclick=()=>{act(()=>{W=[]});$('dlg').classList.remove('open');toast('Neu gestartet. „Rückgängig“ holt das alte Protokoll zurück.')};
 $('list').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;act(()=>W.splice(i,1))};
 $('copy').onclick=async()=>{
   const rows=W.map((w,i)=>{const p=i?w.s-(W[i-1].e||w.s):null;const a=i?w.s-W[i-1].s:null;
