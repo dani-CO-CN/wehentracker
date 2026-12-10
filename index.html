@@ -4,15 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wehentracker</title>
-<meta name="claude:search" content="Ein einfacher Wehentracker im Browser, der wie eine Stoppuhr funktioniert. Ein großer Knopf startet und beendet jede Wehe, die Pause dazwischen läuft automatisch mit. Darunter stehen Dauer, Pause und Abstand jeder Wehe, eine Zeitleiste der letzten Stunde und der aktuelle Trend. Auch bekannt als Wehen-Timer oder Contraction Timer.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Ein einfacher Wehentracker im Browser, der wie eine Stoppuhr funktioniert. Ein großer Knopf startet und beendet jede Wehe, die Pause dazwischen läuft automatisch mit. Darunter stehen Dauer, Pause und Abstand jeder Wehe, eine Zeitleiste der letzten Stunde und der aktuelle Trend. Oberfläche auf Deutsch oder Englisch umschaltbar. Auch bekannt als Wehen-Timer oder Contraction Timer.">
 <style>
 /* VOICE: ruhig, zärtlich, klar; wenige Farben, viel Luft, nichts Alarmierendes.
    IDEA: eine Stoppuhr mit Protokollstreifen, wie ein Kreißsaal-Wehenschreiber auf Papier.
    PICTURE: großes Zifferblatt mit Start/Stopp-Knopf, darunter der Zeitstreifen der letzten Stunde.
-   COLOUR and TYPE: Dämmerrosé für Wehen, tiefes Petrol für Pausen, warmes Weiß; Manrope, Ziffern tabellarisch.
+   COLOUR and TYPE: Dämmerrosé für Wehen, tiefes Petrol für Pausen, warmes Weiß; Systemschrift, Ziffern tabellarisch.
    LAYOUT: mobile first, eine Spalte; Knopf im ersten Bildschirm, darunter Trend und Liste; auch auf großen Bildschirmen eine Spalte. */
 :root{color-scheme:light dark;
 --bg:light-dark(#fdf9f8,#171116);--card:light-dark(#ffffff,#221a20);--ink:light-dark(#2a1b25,#f4eaf0);
@@ -21,7 +18,7 @@
 --teal:light-dark(#1f6f6c,#5fc0bb);--tealSoft:light-dark(#dcefee,#173634)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent}
 button{touch-action:manipulation}
 .band{padding:14px max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));max-width:680px;margin:0 auto}
 @media(min-width:700px){.band{padding:40px 5vw}}
@@ -29,8 +26,9 @@ h1{font-size:24px;line-height:1.05;margin:0 0 4px;font-weight:800;text-wrap:bala
 @media(min-width:700px){h1{font-size:40px}}
 h2{font-size:20px;margin:0 0 12px;font-weight:800}
 .sub{color:var(--mute);margin:0;font-size:15px}
-.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-#lang{flex:none;min-width:44px;padding:0 12px;font-weight:800}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#lang{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;cursor:pointer;flex:none}
+#lang:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
 .intro{display:none}@media(min-width:700px){.intro{display:block}}
 .top{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 .clock{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 14px;display:grid;justify-items:center;gap:14px;transition:background .4s}
@@ -42,7 +40,7 @@ h2{font-size:20px;margin:0 0 12px;font-weight:800}
 .dial circle{fill:none;stroke-width:10}
 .dial .trk{stroke:var(--line)}.dial .arc{stroke:var(--teal);stroke-linecap:round;transition:stroke-dashoffset .25s linear}
 .clock.on .arc{stroke:var(--rose)}
-#btn{position:absolute;inset:14%;border-radius:50%;border:0;cursor:pointer;background:var(--teal);color:#fff;font:800 20px/1.2 Manrope,sans-serif;display:grid;place-content:center;gap:6px;box-shadow:0 12px 30px -12px var(--teal);transition:transform .12s,background .3s}
+#btn{position:absolute;inset:14%;border-radius:50%;border:0;cursor:pointer;background:var(--teal);color:#fff;font:800 20px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;display:grid;place-content:center;gap:6px;box-shadow:0 12px 30px -12px var(--teal);transition:transform .12s,background .3s}
 #btn:active{transform:scale(.97)}#btn:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
 .clock.on #btn{background:var(--rose);box-shadow:0 12px 30px -12px var(--rose)}
 #time{font-size:clamp(34px,10vw,48px);font-weight:800;line-height:1}
@@ -50,7 +48,7 @@ h2{font-size:20px;margin:0 0 12px;font-weight:800}
 .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .acts{display:flex;flex-wrap:wrap;gap:8px;width:100%;max-width:420px}
 .acts button.ghost{flex:1 1 auto;padding:0 14px}
-button.ghost{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Manrope,sans-serif;cursor:pointer}
+button.ghost{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;cursor:pointer}
 button.ghost:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
 button.ghost:disabled{opacity:.45;cursor:default}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 16px}
@@ -91,7 +89,7 @@ button.ghost:disabled{opacity:.45;cursor:default}
 <body>
 <main class="band">
   <header style="margin-bottom:12px">
-    <div class="head"><h1 data-t="title">Wehentracker</h1><button class="ghost" id="lang" type="button" lang="en" aria-label="Switch to English">EN</button></div>
+    <div class="hd"><h1 data-t="title">Wehentracker</h1><button id="lang" type="button" lang="en">English</button></div>
     <p class="sub intro" data-t="intro">Tippe auf den Knopf, wenn eine Wehe beginnt, und noch einmal, wenn sie vorbei ist. Die Pause läuft von selbst.</p>
   </header>
 
@@ -114,11 +112,11 @@ button.ghost:disabled{opacity:.45;cursor:default}
       <h2 data-t="trendH">Aktueller Trend</h2>
       <div class="trend" id="trend"></div>
       <dl class="stats" id="stats"></dl>
-      <p class="lbl" style="margin-top:0"><i style="background:var(--rose)"></i><span data-t="last60">Wehen der letzten 60 Minuten</span></p>
+      <p class="lbl" style="margin-top:0"><i style="background:var(--rose)"></i><span data-t="tlL">Wehen der letzten 60 Minuten</span></p>
       <div class="fig" id="tl"><svg></svg></div>
       <div class="figs">
-        <div><p class="lbl"><i style="background:var(--rose)"></i><span data-t="durEach">Dauer je Wehe</span></p><div class="fig small" id="fd"><svg></svg></div></div>
-        <div><p class="lbl"><i style="background:var(--teal)"></i><span data-t="gapEach">Abstand je Wehe (Beginn zu Beginn)</span></p><div class="fig small" id="fa"><svg></svg></div></div>
+        <div><p class="lbl"><i style="background:var(--rose)"></i><span data-t="durL">Dauer je Wehe</span></p><div class="fig small" id="fd"><svg></svg></div></div>
+        <div><p class="lbl"><i style="background:var(--teal)"></i><span data-t="gapL">Abstand je Wehe (Beginn zu Beginn)</span></p><div class="fig small" id="fa"><svg></svg></div></div>
       </div>
     </section>
   </div>
@@ -127,14 +125,14 @@ button.ghost:disabled{opacity:.45;cursor:default}
     <h2 data-t="logH">Protokoll</h2>
     <p class="hint" style="text-align:left;margin:-6px 0 4px" data-t="logHint">Zeiten in Minuten:Sekunden, neueste oben.</p>
     <ul class="log" id="list"></ul>
-    <p class="hint" style="margin-top:14px" data-t="stored">Die Daten bleiben nur in diesem Browser auf diesem Gerät gespeichert.</p>
+    <p class="hint" style="margin-top:14px" data-t="local">Die Daten bleiben nur in diesem Browser auf diesem Gerät gespeichert.</p>
   </section>
 </main>
 
 <div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgt">
   <div class="panel">
     <h2 id="dlgt" data-t="dlgT">Neu starten?</h2>
-    <p class="sub" style="margin-bottom:16px" data-t="dlgText">Alle bisherigen Wehen werden gelöscht und das Protokoll beginnt von vorn.</p>
+    <p class="sub" style="margin-bottom:16px" data-t="dlgB">Alle bisherigen Wehen werden gelöscht und das Protokoll beginnt von vorn.</p>
     <div class="row" style="justify-content:flex-end">
       <button class="ghost" id="no" type="button" data-t="cancel">Abbrechen</button>
       <button class="ghost" id="yes" type="button" style="background:var(--rose);color:#fff;border-color:var(--rose)" data-t="restart">Neu starten</button>
@@ -146,35 +144,31 @@ button.ghost:disabled{opacity:.45;cursor:default}
 <script>
 {
 const KEY='wehentracker.v1',LKEY='wehentracker.lang';
-const L={
-de:{loc:'de-DE',title:'Wehentracker',intro:'Tippe auf den Knopf, wenn eine Wehe beginnt, und noch einmal, wenn sie vorbei ist. Die Pause läuft von selbst.',
- undo:'Rückgängig',copy:'Kopieren',restart:'Neu starten',trendH:'Aktueller Trend',last60:'Wehen der letzten 60 Minuten',durEach:'Dauer je Wehe',gapEach:'Abstand je Wehe (Beginn zu Beginn)',
- logH:'Protokoll',logHint:'Zeiten in Minuten:Sekunden, neueste oben.',stored:'Die Daten bleiben nur in diesem Browser auf diesem Gerät gespeichert.',
- dlgT:'Neu starten?',dlgText:'Alle bisherigen Wehen werden gelöscht und das Protokoll beginnt von vorn.',cancel:'Abbrechen',
- ready:'Bereit',running:'Wehe läuft',pause:'Pause',start:'Wehe beginnt',stop:'Wehe vorbei',hintReady:'Tippe, wenn eine Wehe beginnt.',hintRun:'Tippen, sobald die Wehe nachlässt.',
- pauseSince:t=>'Pause seit '+t+' Uhr.',at:t=>t+' Uhr',restarted:'Neu gestartet. „Rückgängig“ holt das alte Protokoll zurück.',
- dur:'Dauer',gap:'Abstand',live:'läuft',logTitle:'Wehenprotokoll',copied:'Liste kopiert',noCopy:'Kopieren ist hier nicht möglich',
- trendFew:'Nach ein paar Wehen erscheint hier, ob sie länger werden und näher zusammenrücken.',trendOne:'Noch eine Wehe mehr, dann lässt sich ein Trend ablesen.',
- durUp:'Wehen werden länger',durDown:'Wehen werden kürzer',durSame:'Wehen bleiben etwa gleich',gapUp:'Abstände werden größer',gapDown:'Abstände werden kürzer',gapSame:'Abstände bleiben etwa gleich',
- perH:'Wehen / Std.',avgDur:'Ø Dauer',avgGap:'Ø Abstand',empty:'Noch keine Wehe erfasst.',del:t=>'Eintrag '+t+' löschen',now:'jetzt',few:'Noch zu wenig Daten',
- other:'en',otherLbl:'EN',otherAria:'Switch to English'},
-en:{loc:'en-GB',title:'Contraction Timer',intro:'Tap the button when a contraction starts, and again when it is over. The break is timed automatically.',
- undo:'Undo',copy:'Copy',restart:'Start over',trendH:'Current trend',last60:'Contractions in the last 60 minutes',durEach:'Duration per contraction',gapEach:'Interval per contraction (start to start)',
- logH:'Log',logHint:'Times in minutes:seconds, newest first.',stored:'Your data is stored only in this browser on this device.',
- dlgT:'Start over?',dlgText:'All recorded contractions will be deleted and the log starts again from the beginning.',cancel:'Cancel',
- ready:'Ready',running:'Contraction',pause:'Break',start:'Contraction starts',stop:'Contraction over',hintReady:'Tap when a contraction starts.',hintRun:'Tap as soon as the contraction eases.',
- pauseSince:t=>'Break since '+t+'.',at:t=>t,restarted:'Started over. “Undo” brings the old log back.',
- dur:'Duration',gap:'Interval',live:'running',logTitle:'Contraction log',copied:'List copied',noCopy:'Copying is not possible here',
- trendFew:'After a few contractions, this shows whether they are getting longer and closer together.',trendOne:'One more contraction, then a trend can be shown.',
- durUp:'Contractions are getting longer',durDown:'Contractions are getting shorter',durSame:'Contractions stay about the same',gapUp:'Intervals are getting longer',gapDown:'Intervals are getting shorter',gapSame:'Intervals stay about the same',
- perH:'Contractions / hr',avgDur:'Ø duration',avgGap:'Ø interval',empty:'No contractions recorded yet.',del:t=>'Delete entry '+t,now:'now',few:'Not enough data yet',
- other:'de',otherLbl:'DE',otherAria:'Auf Deutsch umschalten'}};
-let lang;try{lang=localStorage.getItem(LKEY)}catch(e){}
-if(!L[lang])lang=/^de\b/i.test(navigator.language||'de')?'de':'en';
-let T=L[lang];
-function applyLang(){T=L[lang];document.documentElement.lang=lang;document.title=T.title;
-  document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=T[el.dataset.t]});
-  const b=document.getElementById('lang');b.textContent=T.otherLbl;b.lang=T.other;b.setAttribute('aria-label',T.otherAria)}
+const T={
+de:{title:'Wehentracker',intro:'Tippe auf den Knopf, wenn eine Wehe beginnt, und noch einmal, wenn sie vorbei ist. Die Pause läuft von selbst.',
+undo:'Rückgängig',copy:'Kopieren',restart:'Neu starten',trendH:'Aktueller Trend',tlL:'Wehen der letzten 60 Minuten',durL:'Dauer je Wehe',gapL:'Abstand je Wehe (Beginn zu Beginn)',
+logH:'Protokoll',logHint:'Zeiten in Minuten:Sekunden, neueste oben.',local:'Die Daten bleiben nur in diesem Browser auf diesem Gerät gespeichert.',
+dlgT:'Neu starten?',dlgB:'Alle bisherigen Wehen werden gelöscht und das Protokoll beginnt von vorn.',cancel:'Abbrechen',
+other:'English',otherLang:'en',loc:'de-DE',
+ready:'Bereit',running:'Wehe läuft',pause:'Pause',start:'Wehe beginnt',stop:'Wehe vorbei',hReady:'Tippe, wenn eine Wehe beginnt.',hRun:'Tippen, sobald die Wehe nachlässt.',
+hPause:t=>`Pause seit ${t} Uhr.`,restarted:'Neu gestartet. „Rückgängig“ holt das alte Protokoll zurück.',copied:'Liste kopiert',noCopy:'Kopieren ist hier nicht möglich',
+copyT:'Wehenprotokoll',dur:'Dauer',gap:'Abstand',live:'läuft',
+tEmpty:'Nach ein paar Wehen erscheint hier, ob sie länger werden und näher zusammenrücken.',tMore:'Noch eine Wehe mehr, dann lässt sich ein Trend ablesen.',
+cW:'Wehen',cG:'Abstände',same:'bleiben etwa gleich',longer:'werden länger',shorter:'werden kürzer',bigger:'werden größer',
+perH:'Wehen / Std.',avgD:'Ø Dauer',avgG:'Ø Abstand',none:'Noch keine Wehe erfasst.',at:t=>`${t} Uhr`,del:t=>`Eintrag ${t} löschen`,now:'jetzt',few:'Noch zu wenig Daten'},
+en:{title:'Contraction timer',intro:'Tap the button when a contraction starts, and again when it ends. The rest period runs by itself.',
+undo:'Undo',copy:'Copy',restart:'Start over',trendH:'Current trend',tlL:'Contractions in the last 60 minutes',durL:'Duration per contraction',gapL:'Interval per contraction (start to start)',
+logH:'Log',logHint:'Times in minutes:seconds, newest first.',local:'Your data stays only in this browser on this device.',
+dlgT:'Start over?',dlgB:'All recorded contractions will be deleted and the log starts fresh.',cancel:'Cancel',
+other:'Deutsch',otherLang:'de',loc:'en-GB',
+ready:'Ready',running:'Contraction',pause:'Rest',start:'Contraction starts',stop:'Contraction ends',hReady:'Tap when a contraction starts.',hRun:'Tap as soon as the contraction eases.',
+hPause:t=>`Resting since ${t}.`,restarted:'Started over. “Undo” brings the old log back.',copied:'List copied',noCopy:'Copying is not possible here',
+copyT:'Contraction log',dur:'Duration',gap:'Interval',live:'running',
+tEmpty:'After a few contractions you will see here whether they are getting longer and closer together.',tMore:'One more contraction and a trend can be shown.',
+cW:'Contractions',cG:'Intervals',same:'are about the same',longer:'are getting longer',shorter:'are getting shorter',bigger:'are getting longer',
+perH:'Contractions / hr',avgD:'Avg. duration',avgG:'Avg. interval',none:'No contractions recorded yet.',at:t=>t,del:t=>`Delete entry ${t}`,now:'now',few:'Not enough data yet'}};
+let L='de';try{if(localStorage.getItem(LKEY)==='en')L='en'}catch(e){}
+const t=(k,...a)=>{const v=T[L][k];return typeof v==='function'?v(...a):v};
 let W=[];            // [{s:ms, e:ms|null}]
 const hist=[];       // Schnappschüsse für Rückgängig
 try{const d=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(d))W=d.filter(x=>x&&typeof x.s==='number')}catch(e){}
@@ -186,7 +180,7 @@ const done=()=>W.filter(x=>x.e);
 const fmt=ms=>{ms=Math.max(0,Math.round(ms/1000));const h=Math.floor(ms/3600),m=Math.floor(ms%3600/60),s=ms%60;
   return h?`${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`:`${m}:${String(s).padStart(2,'0')}`};
 const fmtD=ms=>ms<60000?`${Math.round(ms/1000)} s`:fmt(ms)+(ms<3600e3?' min':' h');
-const clock=t=>new Date(t).toLocaleTimeString(T.loc,{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const clock=ms=>new Date(ms).toLocaleTimeString(t('loc'),{hour:'2-digit',minute:'2-digit',second:'2-digit'});
 const fmtS=ms=>ms<60000?`${Math.round(ms/1000)} s`:fmt(ms);
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 
@@ -196,48 +190,47 @@ document.addEventListener('visibilitychange',()=>{if(W.length)awake()});
 function toggle(){try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}awake();act(()=>{const c=cur();if(c)c.e=Date.now();else W.push({s:Date.now(),e:null})})}
 
 $('btn').onclick=toggle;
-$('lang').onclick=()=>{lang=T.other;try{localStorage.setItem(LKEY,lang)}catch(e){}applyLang();render()};
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&!$('dlg').classList.contains('open')&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}});
 $('undo').onclick=()=>{if(!hist.length)return;W=JSON.parse(hist.pop());save();render()};
 $('clear').onclick=()=>{$('dlg').classList.add('open');$('no').focus()};
 $('no').onclick=()=>$('dlg').classList.remove('open');
-$('yes').onclick=()=>{act(()=>{W=[]});$('dlg').classList.remove('open');toast(T.restarted)};
+$('yes').onclick=()=>{act(()=>{W=[]});$('dlg').classList.remove('open');toast(t('restarted'))};
 $('list').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;act(()=>W.splice(i,1))};
 $('copy').onclick=async()=>{
   const rows=W.map((w,i)=>{const p=i?w.s-(W[i-1].e||w.s):null;const a=i?w.s-W[i-1].s:null;
-    return `${clock(w.s)}  ${T.dur} ${w.e?fmtD(w.e-w.s):T.live}${p!=null?'  '+T.pause+' '+fmtD(p):''}${a!=null?'  '+T.gap+' '+fmtD(a):''}`});
-  const txt=T.logTitle+' '+new Date().toLocaleDateString(T.loc)+'\n'+rows.join('\n');
-  try{await navigator.clipboard.writeText(txt);toast(T.copied)}catch(e){toast(T.noCopy)}};
-let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
+    return `${clock(w.s)}  ${t('dur')} ${w.e?fmtD(w.e-w.s):t('live')}${p!=null?'  '+t('pause')+' '+fmtD(p):''}${a!=null?'  '+t('gap')+' '+fmtD(a):''}`});
+  const txt=t('copyT')+' '+new Date().toLocaleDateString(t('loc'))+'\n'+rows.join('\n');
+  try{await navigator.clipboard.writeText(txt);toast(t('copied'))}catch(e){toast(t('noCopy'))}};
+let tt;function toast(m){const el=$('toast');el.textContent=m;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),2600)}
 
 // Trend: letzte 3 Wehen gegen die 3 davor
 function trend(){
   const d=done(),out=[];
-  if(d.length<2){return `<p class="sub">${T.trendFew}</p>`}
+  if(d.length<2){return `<p class="sub">${t('tEmpty')}</p>`}
   const dur=d.map(x=>x.e-x.s), gap=d.slice(1).map((x,i)=>x.s-d[i].s);
-  const line=(arr,more,less,same,unit)=>{
+  const line=(name,arr,more,less,unit)=>{
     if(arr.length<2)return '';
     const n=Math.min(3,Math.floor(arr.length/2))||1;
     const a=avg(arr.slice(-2*n,-n)),b=avg(arr.slice(-n));
-    const r=(b-a)/a;let w=same;if(r>.1)w=more;else if(r<-.1)w=less;
-    return `<div class="tr"><b>${w}</b><span>Ø ${unit(a)} → ${unit(b)}</span></div>`};
-  out.push(line(dur,T.durUp,T.durDown,T.durSame,fmtD));
-  out.push(line(gap,T.gapUp,T.gapDown,T.gapSame,fmtD));
+    const r=(b-a)/a;let w=t('same');if(r>.1)w=more;else if(r<-.1)w=less;
+    return `<div class="tr"><b>${name} ${w}</b><span>Ø ${unit(a)} → ${unit(b)}</span></div>`};
+  out.push(line(t('cW'),dur,t('longer'),t('shorter'),fmtD));
+  out.push(line(t('cG'),gap,t('bigger'),t('shorter'),fmtD));
   const html=out.filter(Boolean).join('');
-  return html||`<p class="sub">${T.trendOne}</p>`;
+  return html||`<p class="sub">${t('tMore')}</p>`;
 }
 
 function stats(){
-  const t=Date.now()-3600e3, d=done().filter(x=>x.s>=t);
-  const gaps=[];W.forEach((x,i)=>{if(i&&x.s>=t)gaps.push(x.s-W[i-1].s)});
-  const it=[[T.perH,d.length],[T.avgDur,d.length?fmtD(avg(d.map(x=>x.e-x.s))):'–'],[T.avgGap,gaps.length?fmtD(avg(gaps)):'–']];
+  const t0=Date.now()-3600e3, d=done().filter(x=>x.s>=t0);
+  const gaps=[];W.forEach((x,i)=>{if(i&&x.s>=t0)gaps.push(x.s-W[i-1].s)});
+  const it=[[t('perH'),d.length],[t('avgD'),d.length?fmtD(avg(d.map(x=>x.e-x.s))):'–'],[t('avgG'),gaps.length?fmtD(avg(gaps)):'–']];
   return it.map(([k,v])=>`<div class="stat"><dt>${k}</dt><dd>${v}</dd></div>`).join('');
 }
 
 function list(){
-  if(!W.length)return `<li class="empty" style="display:block">${T.empty}</li>`;
+  if(!W.length)return `<li class="empty" style="display:block">${t('none')}</li>`;
   return W.map((w,i)=>{const p=i&&W[i-1].e?w.s-W[i-1].e:null, a=i?w.s-W[i-1].s:null;
-    return `<li><div class="h"><b>${T.at(clock(w.s).slice(0,5))}</b><button class="x" data-i="${i}" aria-label="${T.del(clock(w.s))}">×</button></div><div class="d"><small>${T.dur}</small><span>${w.e?fmtS(w.e-w.s):T.live}</span></div><div class="p"><small>${T.pause}</small><span>${p!=null?fmtS(p):'–'}</span></div><div><small>${T.gap}</small><span>${a!=null?fmtS(a):'–'}</span></div></li>`}).reverse().join('');
+    return `<li><div class="h"><b>${t('at',clock(w.s).slice(0,5))}</b><button class="x" data-i="${i}" aria-label="${t('del',clock(w.s))}">×</button></div><div class="d"><small>${t('dur')}</small><span>${w.e?fmtS(w.e-w.s):t('live')}</span></div><div class="p"><small>${t('pause')}</small><span>${p!=null?fmtS(p):'–'}</span></div><div><small>${t('gap')}</small><span>${a!=null?fmtS(a):'–'}</span></div></li>`}).reverse().join('');
 }
 
 // Zeitstreifen letzte 60 Minuten
@@ -248,13 +241,13 @@ function drawTL(){
   for(const w of W){const e=w.e||now;if(e<t0)continue;const a=Math.max(x(w.s),0),b=Math.max(x(e),a+3);
     g+=`<rect x="${a}" y="${y0}" width="${b-a}" height="${h}" rx="3" fill="var(--rose)"/>`}
   const step=W0<330?30:W0<520?20:10;
-  for(let m=60;m>=0;m-=step){const xx=x(now-m*60e3);g+=`<text x="${xx}" y="${H-4}" font-size="12" fill="var(--mute)" text-anchor="${m===60?'start':m===0?'end':'middle'}">${m?'−'+m+' min':T.now}</text>`}
+  for(let m=60;m>=0;m-=step){const xx=x(now-m*60e3);g+=`<text x="${xx}" y="${H-4}" font-size="12" fill="var(--mute)" text-anchor="${m===60?'start':m===0?'end':'middle'}">${m?'−'+m+' min':t('now')}</text>`}
   s.innerHTML=g;
 }
 function drawLine(id,vals,col,unit){
   const s=$(id).querySelector('svg'),W0=s.clientWidth,H=s.clientHeight;
   const v=vals.slice(-15);
-  if(v.length<2){s.innerHTML=`<text x="0" y="${H/2}" font-size="14" fill="var(--mute)">${T.few}</text>`;return}
+  if(v.length<2){s.innerHTML=`<text x="0" y="${H/2}" font-size="14" fill="var(--mute)">${t('few')}</text>`;return}
   const mx=Math.max(...v)*1.2,pl=4,pr=56,pt=14,pb=8;
   const X=i=>pl+i*(W0-pl-pr)/(v.length-1),Y=val=>pt+(1-val/mx)*(H-pt-pb);
   const pts=v.map((val,i)=>`${X(i)},${Y(val)}`).join(' ');
@@ -270,16 +263,20 @@ function charts(){const d=done();drawTL();
 
 function tick(){
   const c=cur(),l=W[W.length-1],now=Date.now();let ms=0;
-  if(c){ms=now-c.s;$('state').textContent=T.running;$('btnlbl').textContent=T.stop;$('hint').textContent=T.hintRun}
-  else if(l){ms=now-l.e;$('state').textContent=T.pause;$('btnlbl').textContent=T.start;$('hint').textContent=T.pauseSince(clock(l.e).slice(0,5))}
-  else{$('state').textContent=T.ready;$('btnlbl').textContent=T.start;$('hint').textContent=T.hintReady}
+  if(c){ms=now-c.s;$('state').textContent=t('running');$('btnlbl').textContent=t('stop');$('hint').textContent=t('hRun')}
+  else if(l){ms=now-l.e;$('state').textContent=t('pause');$('btnlbl').textContent=t('start');$('hint').textContent=t('hPause',clock(l.e).slice(0,5))}
+  else{$('state').textContent=t('ready');$('btnlbl').textContent=t('start');$('hint').textContent=t('hReady')}
   $('clock').classList.toggle('on',!!c);
   $('time').textContent=fmt(ms);
   $('arc').style.strokeDashoffset=282.74*(1-(ms/1000%60)/60);
 }
 function render(){$('trend').innerHTML=trend();$('stats').innerHTML=stats();$('list').innerHTML=list();$('undo').disabled=!hist.length;tick();charts()}
 
-applyLang();
+function lang(){document.documentElement.lang=L;document.title=t('title');
+  document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t(el.dataset.t)});
+  const b=$('lang');b.textContent=t('other');b.lang=t('otherLang')}
+$('lang').onclick=()=>{L=L==='de'?'en':'de';try{localStorage.setItem(LKEY,L)}catch(e){}lang();render()};
+lang();
 const ro=new ResizeObserver(charts);['tl','fd','fa'].forEach(i=>ro.observe($(i)));
 render();
 setInterval(tick,250);

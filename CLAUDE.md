@@ -8,18 +8,19 @@ Wehentracker: eine einfache Webseite, die wie eine Stoppuhr Wehen und Pausen erf
 
 ## Regeln
 
-- Sprache der Oberfläche: Deutsch (Standard) und Englisch, umschaltbar über den Knopf oben rechts. Alle Texte stehen im Wörterbuch `L` im Script (`de` und `en`); neue Texte immer in beiden Sprachen eintragen, nie direkt ins HTML oder JS schreiben. Projekttexte (README, Kommentare, CLAUDE.md) bleiben Deutsch.
+- Sprache: Deutsch ist Standard, Englisch ist als Übersetzung umschaltbar (Knopf oben rechts, Wahl in `localStorage` unter `wehentracker.lang`).
+- Alle Texte stehen im Wörterbuch `T` (`de` und `en`) im Script; statische Elemente tragen `data-t="schlüssel"`. Neue Texte immer in beiden Sprachen anlegen, nie fest ins HTML oder JS schreiben.
 - Es ist eine Webseite, keine Smartphone-App. Trotzdem gilt **mobile first**: zuerst für schmale Handys (ab 320 px) gestalten, dann für größere Bildschirme.
 - Am Handy nichts nebeneinander quetschen. Lieber untereinander stapeln.
 - Aufbau immer in einer Spalte, auch am Desktop (max. 680 px breit): oben der Tracker als eigener Abschnitt, darunter der Trend, dann das Protokoll.
 - **Keine Warnungen oder Alarme.** Der Trend wird neutral beschrieben („Wehen werden länger“, „Abstände werden kürzer“, „bleiben etwa gleich“).
-- Einfach halten: alles in einer Datei `index.html` (HTML, CSS, JS inline), keine Abhängigkeiten außer der Schrift Manrope von Google Fonts.
+- Einfach halten: alles in einer Datei `index.html` (HTML, CSS, JS inline), keine Abhängigkeiten.
+- **Nichts Externes laden:** keine Google Fonts, keine CDNs, kein Tracking, nichts, was Cookies setzt oder braucht. Schrift ist die Systemschrift (`system-ui`). Gespeichert wird nur im `localStorage`.
 
 ## Daten
 
 - Gespeichert im `localStorage` unter `wehentracker.v1`: ein Array von `{s, e}` (Start und Ende in Millisekunden, `e` ist `null`, solange eine Wehe läuft).
 - Schlüssel und Format beibehalten oder alte Daten beim Laden umwandeln, damit gespeicherte Protokolle nicht verloren gehen.
-- Die gewählte Sprache liegt unter `wehentracker.lang` (`de` oder `en`). Ohne gespeicherte Wahl gilt die Browsersprache: Deutsch bei `de*`, sonst Englisch.
 
 ## Begriffe und Berechnung
 
