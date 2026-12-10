@@ -3,7 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wehentracker</title>
+<title>Wehentracker – Wehen-Timer online, kostenlos und ohne App</title>
+<meta name="description" content="Kostenloser Wehentracker im Browser: Wehen per Knopfdruck stoppen, Dauer, Pause und Abstand sehen und den aktuellen Trend ablesen. Ohne App, ohne Anmeldung, ohne Cookies.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://dani-co-cn.github.io/wehentracker/">
+<meta name="theme-color" content="#c4507a">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dani-co-cn.github.io/wehentracker/">
+<meta property="og:title" content="Wehentracker – Wehen-Timer online">
+<meta property="og:description" content="Kostenloser Wehentracker im Browser: Wehen per Knopfdruck stoppen, Dauer, Pause und Abstand sehen und den aktuellen Trend ablesen. Ohne App, ohne Anmeldung, ohne Cookies.">
+<meta property="og:image" content="https://dani-co-cn.github.io/wehentracker/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE"><meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Wehentracker", "alternateName": ["Wehen-Timer", "Wehenzähler", "Contraction Timer"], "url": "https://dani-co-cn.github.io/wehentracker/", "description": "Kostenloser Wehentracker im Browser: Wehen per Knopfdruck stoppen, Dauer, Pause und Abstand sehen und den aktuellen Trend ablesen. Ohne App, ohne Anmeldung, ohne Cookies.", "applicationCategory": "HealthApplication", "operatingSystem": "Alle (Browser)", "inLanguage": ["de", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie benutze ich den Wehentracker?", "acceptedAnswer": {"@type": "Answer", "text": "Tippe auf den großen Knopf, wenn eine Wehe beginnt, und noch einmal, wenn sie vorbei ist. Die Pause bis zur nächsten Wehe läuft automatisch mit."}}, {"@type": "Question", "name": "Was ist der Unterschied zwischen Pause und Abstand?", "acceptedAnswer": {"@type": "Answer", "text": "Die Pause ist die Zeit vom Ende einer Wehe bis zum Beginn der nächsten. Der Abstand wird von Beginn zu Beginn gemessen."}}, {"@type": "Question", "name": "Wie wird der Trend berechnet?", "acceptedAnswer": {"@type": "Answer", "text": "Der Durchschnitt der letzten drei Wehen wird mit den drei davor verglichen. Unterschiede unter zehn Prozent gelten als etwa gleich."}}, {"@type": "Question", "name": "Muss ich eine App installieren oder mich anmelden?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Der Wehentracker läuft direkt im Browser, auf dem Handy wie am Computer, ohne Anmeldung."}}, {"@type": "Question", "name": "Wo werden meine Daten gespeichert?", "acceptedAnswer": {"@type": "Answer", "text": "Nur im Speicher deines Browsers auf deinem Gerät. Es werden keine Daten an einen Server geschickt und keine Cookies gesetzt."}}]}]</script>
 <meta name="claude:search" content="Ein einfacher Wehentracker im Browser, der wie eine Stoppuhr funktioniert. Ein großer Knopf startet und beendet jede Wehe, die Pause dazwischen läuft automatisch mit. Darunter stehen Dauer, Pause und Abstand jeder Wehe, eine Zeitleiste der letzten Stunde und der aktuelle Trend. Oberfläche auf Deutsch oder Englisch umschaltbar. Auch bekannt als Wehen-Timer oder Contraction Timer.">
 <style>
 /* VOICE: ruhig, zärtlich, klar; wenige Farben, viel Luft, nichts Alarmierendes.
@@ -79,6 +94,10 @@ button.ghost:disabled{opacity:.45;cursor:default}
 .x{min-width:44px;min-height:44px;border:0;background:none;color:var(--mute);font-size:20px;cursor:pointer;border-radius:10px}
 .x:hover{background:var(--line)}
 .empty{color:var(--mute);padding:20px 0;text-align:center}
+.faq details{border-top:1px solid var(--line);padding:12px 0}
+.faq summary{cursor:pointer;font-weight:800;min-height:28px}
+.faq details p{margin:8px 0 0;color:var(--mute)}
+.about p{margin:0 0 12px}
 #dlg{position:fixed;inset:0;background:rgb(0 0 0/.35);display:none;place-items:end center;padding:16px}
 @media(min-width:700px){#dlg{place-items:center}}
 #dlg.open{display:grid}
@@ -129,6 +148,18 @@ button.ghost:disabled{opacity:.45;cursor:default}
     <ul class="log" id="list"></ul>
     <p class="hint" style="margin-top:14px" data-t="local">Die Daten bleiben nur in diesem Browser auf diesem Gerät gespeichert.</p>
   </section>
+  <section class="panel about" style="margin-top:16px">
+    <h2 data-t="aboutH">Über den Wehentracker</h2>
+    <p data-t="about1">Der Wehentracker ist ein einfacher Wehen-Timer für den Browser. Er funktioniert wie eine Stoppuhr: Du tippst einmal, wenn eine Wehe beginnt, und noch einmal, wenn sie vorbei ist. Dauer, Pause und Abstand jeder Wehe werden automatisch notiert.</p>
+    <p data-t="about2">Aus den letzten Wehen zeigt die Seite den aktuellen Trend: ob die Wehen länger werden und ob die Abstände kürzer werden. Er läuft auf dem Handy wie am Computer, ohne App, ohne Anmeldung und ohne Cookies.</p>
+    <div class="faq">
+      <details><summary data-t="q1">Wie benutze ich den Wehentracker?</summary><p data-t="a1">Tippe auf den großen Knopf, wenn eine Wehe beginnt, und noch einmal, wenn sie vorbei ist. Die Pause bis zur nächsten Wehe läuft automatisch mit.</p></details>
+      <details><summary data-t="q2">Was ist der Unterschied zwischen Pause und Abstand?</summary><p data-t="a2">Die Pause ist die Zeit vom Ende einer Wehe bis zum Beginn der nächsten. Der Abstand wird von Beginn zu Beginn gemessen.</p></details>
+      <details><summary data-t="q3">Wie wird der Trend berechnet?</summary><p data-t="a3">Der Durchschnitt der letzten drei Wehen wird mit den drei davor verglichen. Unterschiede unter zehn Prozent gelten als etwa gleich.</p></details>
+      <details><summary data-t="q4">Muss ich eine App installieren oder mich anmelden?</summary><p data-t="a4">Nein. Der Wehentracker läuft direkt im Browser, auf dem Handy wie am Computer, ohne Anmeldung.</p></details>
+      <details><summary data-t="q5">Wo werden meine Daten gespeichert?</summary><p data-t="a5">Nur im Speicher deines Browsers auf deinem Gerät. Es werden keine Daten an einen Server geschickt und keine Cookies gesetzt.</p></details>
+    </div>
+  </section>
 </main>
 
 <div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgt">
@@ -147,7 +178,9 @@ button.ghost:disabled{opacity:.45;cursor:default}
 {
 const KEY='wehentracker.v1',LKEY='wehentracker.lang';
 const T={
-de:{title:'Wehentracker',intro:'Tippe auf den Knopf, wenn eine Wehe beginnt, und noch einmal, wenn sie vorbei ist. Die Pause läuft von selbst.',
+de:{title:'Wehentracker',doc:'Wehentracker – Wehen-Timer online, kostenlos und ohne App',
+aboutH:'Über den Wehentracker',about1:'Der Wehentracker ist ein einfacher Wehen-Timer für den Browser. Er funktioniert wie eine Stoppuhr: Du tippst einmal, wenn eine Wehe beginnt, und noch einmal, wenn sie vorbei ist. Dauer, Pause und Abstand jeder Wehe werden automatisch notiert.',about2:'Aus den letzten Wehen zeigt die Seite den aktuellen Trend: ob die Wehen länger werden und ob die Abstände kürzer werden. Er läuft auf dem Handy wie am Computer, ohne App, ohne Anmeldung und ohne Cookies.',
+q1:'Wie benutze ich den Wehentracker?',a1:'Tippe auf den großen Knopf, wenn eine Wehe beginnt, und noch einmal, wenn sie vorbei ist. Die Pause bis zur nächsten Wehe läuft automatisch mit.',q2:'Was ist der Unterschied zwischen Pause und Abstand?',a2:'Die Pause ist die Zeit vom Ende einer Wehe bis zum Beginn der nächsten. Der Abstand wird von Beginn zu Beginn gemessen.',q3:'Wie wird der Trend berechnet?',a3:'Der Durchschnitt der letzten drei Wehen wird mit den drei davor verglichen. Unterschiede unter zehn Prozent gelten als etwa gleich.',q4:'Muss ich eine App installieren oder mich anmelden?',a4:'Nein. Der Wehentracker läuft direkt im Browser, auf dem Handy wie am Computer, ohne Anmeldung.',q5:'Wo werden meine Daten gespeichert?',a5:'Nur im Speicher deines Browsers auf deinem Gerät. Es werden keine Daten an einen Server geschickt und keine Cookies gesetzt.',intro:'Tippe auf den Knopf, wenn eine Wehe beginnt, und noch einmal, wenn sie vorbei ist. Die Pause läuft von selbst.',
 undo:'Rückgängig',copy:'Kopieren',restart:'Neu starten',trendH:'Aktueller Trend',tlL:'Wehen der letzten 60 Minuten',durL:'Dauer je Wehe',gapL:'Abstand je Wehe (Beginn zu Beginn)',
 logH:'Protokoll',logHint:'Zeiten in Minuten:Sekunden, neueste oben.',local:'Die Daten bleiben nur in diesem Browser auf diesem Gerät gespeichert.',
 dlgT:'Neu starten?',dlgB:'Alle bisherigen Wehen werden gelöscht und das Protokoll beginnt von vorn.',cancel:'Abbrechen',
@@ -158,7 +191,9 @@ copyT:'Wehenprotokoll',dur:'Dauer',gap:'Abstand',live:'läuft',
 tEmpty:'Nach ein paar Wehen erscheint hier, ob sie länger werden und näher zusammenrücken.',tMore:'Noch eine Wehe mehr, dann lässt sich ein Trend ablesen.',
 cW:'Wehen',cG:'Abstände',same:'bleiben etwa gleich',longer:'werden länger',shorter:'werden kürzer',bigger:'werden größer',
 perH:'Wehen / Std.',avgD:'Ø Dauer',avgG:'Ø Abstand',none:'Noch keine Wehe erfasst.',at:t=>`${t} Uhr`,del:t=>`Eintrag ${t} löschen`,now:'jetzt',few:'Noch zu wenig Daten'},
-en:{title:'Contraction timer',intro:'Tap the button when a contraction starts, and again when it ends. The rest period runs by itself.',
+en:{title:'Contraction timer',doc:'Contraction timer – free online, no app needed',
+aboutH:'About this contraction timer',about1:'This is a simple contraction timer for your browser. It works like a stopwatch: tap once when a contraction starts and again when it ends. Duration, rest and interval of every contraction are recorded automatically.',about2:'From the latest contractions the page shows the current trend: whether contractions are getting longer and whether the intervals are getting shorter. It works on phones and computers, with no app, no sign-up and no cookies.',
+q1:'How do I use the contraction timer?',a1:'Tap the big button when a contraction starts and again when it ends. The rest until the next contraction is timed automatically.',q2:'What is the difference between rest and interval?',a2:'Rest is the time from the end of one contraction to the start of the next. The interval is measured from start to start.',q3:'How is the trend calculated?',a3:'The average of the last three contractions is compared with the three before. Differences under ten percent count as about the same.',q4:'Do I need to install an app or sign up?',a4:'No. The contraction timer runs directly in your browser, on phones and computers, without an account.',q5:'Where is my data stored?',a5:'Only in your browser’s storage on your device. No data is sent to a server and no cookies are set.',intro:'Tap the button when a contraction starts, and again when it ends. The rest period runs by itself.',
 undo:'Undo',copy:'Copy',restart:'Start over',trendH:'Current trend',tlL:'Contractions in the last 60 minutes',durL:'Duration per contraction',gapL:'Interval per contraction (start to start)',
 logH:'Log',logHint:'Times in minutes:seconds, newest first.',local:'Your data stays only in this browser on this device.',
 dlgT:'Start over?',dlgB:'All recorded contractions will be deleted and the log starts fresh.',cancel:'Cancel',
@@ -274,7 +309,7 @@ function tick(){
 }
 function render(){$('trend').innerHTML=trend();$('stats').innerHTML=stats();$('list').innerHTML=list();$('undo').disabled=!hist.length;tick();charts()}
 
-function lang(){document.documentElement.lang=L;document.title=t('title');
+function lang(){document.documentElement.lang=L;document.title=t('doc');
   document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t(el.dataset.t)});
   $('lang').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L))}
 $('lang').onclick=e=>{const b=e.target.closest('[data-l]');if(!b||b.dataset.l===L)return;L=b.dataset.l;try{localStorage.setItem(LKEY,L)}catch(e){}lang();render()};

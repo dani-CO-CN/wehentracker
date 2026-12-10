@@ -32,8 +32,15 @@ Wehentracker: eine einfache Webseite, die wie eine Stoppuhr Wehen und Pausen erf
 
 ## Deployment
 
-- GitHub Pages über `.github/workflows/pages.yml`: jeder Push auf `main` veröffentlicht die Seite. Veröffentlicht wird nur `index.html` (README, CLAUDE.md und `.github` nicht).
+- GitHub Pages über `.github/workflows/pages.yml`: jeder Push auf `main` veröffentlicht die Seite. Veröffentlicht werden nur die Seitendateien: `index.html`, `icon.svg`, `apple-touch-icon.png`, `og.png`, `robots.txt`, `sitemap.xml` (README, CLAUDE.md und `.github` nicht).
 - Kommen weitere Dateien für die Seite dazu (z. B. Icons), müssen sie im Workflow in `_site/` kopiert werden.
+
+## Suchmaschinen (SEO)
+
+- `<head>` enthält Titel, Beschreibung, Canonical-URL, Open-Graph-Tags und JSON-LD (WebApplication + FAQPage). Bei inhaltlichen Änderungen Beschreibung, FAQ-Abschnitt „Über den Wehentracker“ und JSON-LD synchron halten.
+- Infotext und FAQ stehen auf Deutsch im HTML (für Suchmaschinen) und in beiden Sprachen im Wörterbuch.
+- `lastmod` in `sitemap.xml` bei größeren Änderungen aktualisieren.
+- Keine medizinischen Ratschläge oder Warnungen, auch nicht in der FAQ.
 
 ## Prüfen
 
