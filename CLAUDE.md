@@ -20,6 +20,7 @@ Wehentracker: eine einfache Webseite, die wie eine Stoppuhr Wehen und Pausen erf
 ## Daten
 
 - Gespeichert im `localStorage` unter `wehentracker.v1`: ein Array von `{s, e}` (Start und Ende in Millisekunden, `e` ist `null`, solange eine Wehe läuft).
+- Zeiten immer als absolute Zeitstempel speichern und Anzeigen als „jetzt minus Beginn“ berechnen, nie per Intervall hochzählen. So stimmt die Zeit auch, wenn das Handy die Seite in den Hintergrund schickt, sperrt oder neu lädt. Jede Aktion sofort speichern; bei `visibilitychange`, `pageshow`, `focus` und `storage` den Stand neu laden und zeichnen.
 - Schlüssel und Format beibehalten oder alte Daten beim Laden umwandeln, damit gespeicherte Protokolle nicht verloren gehen.
 
 ## Begriffe und Berechnung
