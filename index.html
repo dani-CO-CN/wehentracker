@@ -218,7 +218,8 @@ let stored=false;   // true, wenn localStorage funktioniert
 function load(){try{const raw=localStorage.getItem(KEY);stored=true;const d=JSON.parse(raw||'[]');
   if(Array.isArray(d))return d.filter(x=>x&&typeof x.s==='number'&&(x.e==null||typeof x.e==='number'))}catch(e){}return null}
 W=load()||[];
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(W));stored=true}catch(e){stored=false}};
+let saveOk=true;   // false, wenn das letzte Speichern scheiterte (dann ist der Speicher veraltet)
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(W));saveOk=true}catch(e){saveOk=false}};
 const $=id=>document.getElementById(id);
 const cur=()=>{const l=W[W.length-1];return l&&!l.e?l:null};
 const done=()=>W.filter(x=>x.e);
@@ -233,7 +234,7 @@ const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 function act(fn){hist.push(JSON.stringify(W));if(hist.length>50)hist.shift();fn();save();render()}
 let lock=null;async function awake(){try{if(!lock&&navigator.wakeLock&&document.visibilityState==='visible'){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{lock=null})}}catch(e){}}
 // Zurück in den Vordergrund (Tab, App-Wechsel, Bildschirmsperre, Zurück-Cache): Stand aus dem Speicher holen und sofort neu zeichnen
-function resume(){const d=load();if(d&&JSON.stringify(d)!==JSON.stringify(W))W=d;render();if(cur())awake()}
+function resume(){if(saveOk){const d=load();if(d&&JSON.stringify(d)!==JSON.stringify(W))W=d}render();if(cur())awake()}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')resume()});
 window.addEventListener('pageshow',e=>{if(e.persisted)resume()});
 window.addEventListener('focus',resume);
@@ -322,11 +323,10 @@ function tick(){
   $('time').textContent=fmt(ms);
   $('arc').style.strokeDashoffset=282.74*(1-(ms/1000%60)/60);
 }
-function render(){$('trend').innerHTML=trend();$('stats').innerHTML=stats();$('list').innerHTML=list();$('undo').disabled=!hist.length;tick();charts()}
+function render(){$('nostore').hidden=stored&&saveOk;$('trend').innerHTML=trend();$('stats').innerHTML=stats();$('list').innerHTML=list();$('undo').disabled=!hist.length;tick();charts()}
 
 function lang(){document.documentElement.lang=L;document.title=t('doc');
   document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t(el.dataset.t)});
-  $('nostore').hidden=stored;
   $('lang').querySelectorAll('a').forEach(b=>b.setAttribute('aria-current',b.dataset.l===L))}
 $('lang').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;if(b.dataset.l===L){e.preventDefault();return}
   if(/\.github\.io$/.test(location.hostname))return;e.preventDefault();L=b.dataset.l;lang();render()};
