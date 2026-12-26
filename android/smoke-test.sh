@@ -64,11 +64,12 @@ expect() { log | grep -Eq "$1" || { log; fail "$2"; }; }
 
 adb shell getprop ro.build.version.release
 adb install -r app/build/outputs/apk/debug/app-debug.apk
-adb shell pm grant $app android.permission.POST_NOTIFICATIONS
 adb shell am start -W -n $app/.MainActivity
 sleep 5
 shot 1-start
 tap '.*Contraction starts.*'
+shot 2-permission
+tap 'Allow'
 shot 2-running
 expect '^\[\{"s":[0-9]+,"e":null\}\]$' "start in the app is not stored"
 adb shell input keyevent HOME

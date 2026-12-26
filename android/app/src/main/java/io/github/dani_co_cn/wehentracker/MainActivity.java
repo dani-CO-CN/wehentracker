@@ -143,13 +143,13 @@ public final class MainActivity extends Activity {
         }
     }
 
-    /** Asks only after a contraction has ended, never during one. Android asks at most twice. */
+    /** Asks when a contraction starts, so its time shows right after "Allow". Android asks at most twice. */
     private void askForNotifications() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return;
         if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
                 == PackageManager.PERMISSION_GRANTED) return;
         LogStore.Last last = LogStore.last(this);
-        if (last != null && !last.running()) {
+        if (last != null && last.running()) {
             requestPermissions(new String[] {Manifest.permission.POST_NOTIFICATIONS}, 0);
         }
     }
