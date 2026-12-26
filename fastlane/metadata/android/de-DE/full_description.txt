@@ -4,7 +4,7 @@ Ein einfacher Wehentracker, der wie eine Stoppuhr funktioniert. Tippe auf den gr
 * <b>Überblick:</b> Wehen pro Stunde, durchschnittliche Dauer und durchschnittlicher Abstand der letzten 60 Minuten, dazu eine Zeitleiste
 * <b>Protokoll:</b> Beginn, Dauer, Pause und Abstand jeder Wehe, mit Rückgängig und Teilen als Text
 * <b>Widget:</b> laufende Zeit, durchschnittlicher Abstand, Dauer und Pause sowie ein Start-/Stopp-Knopf auf dem Startbildschirm und, wo Android es anbietet, auf dem Sperrbildschirm
-* <b>Benachrichtigung:</b> still, mit laufender Zeit und demselben Knopf (freiwillig)
+* <b>Benachrichtigung:</b> still, mit laufender Zeit, denselben Durchschnittswerten und demselben Knopf (freiwillig)
 * Deutsch und Englisch, hell und dunkel
 
 Deine Daten bleiben auf deinem Gerät. Die App hat keine Internet-Berechtigung, kein Konto, keine Werbung und kein Tracking.

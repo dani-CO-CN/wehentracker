@@ -71,7 +71,7 @@ public final class WidgetProvider extends AppWidgetProvider {
     }
 
     /** Same format as on the page: "52 s", "5:20" or "1:05:20". */
-    private static String format(Context texts, long ms) {
+    static String format(Context texts, long ms) {
         if (ms < 0) return texts.getString(R.string.no_value);
         long seconds = Math.round(ms / 1000.0);
         return seconds < 60 ? seconds + " s" : DateUtils.formatElapsedTime(seconds)

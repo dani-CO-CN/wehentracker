@@ -67,6 +67,7 @@ shot 3-notification
 tap 'Contraction ends'
 expect '^\[\{"s":[0-9]+,"e":[0-9]+\}\]$' "end from the notification is not stored"
 shot 4-notification-rest
+[ -n "$(find_text 'Contraction [0-9]+ s|Avg[.] duration: [0-9]+ s')" ] || fail "the notification does not show the average duration"
 adb shell cmd statusbar collapse
 adb shell am start -W -n $app/.MainActivity
 sleep 3

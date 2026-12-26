@@ -13,4 +13,7 @@
     <string name="avg_interval">Ø Abstand</string>
     <string name="avg_duration">Ø Dauer</string>
     <string name="avg_rest">Ø Pause</string>
+    <string name="brief_interval">Alle %s</string>
+    <string name="brief_duration">Wehe %s</string>
+    <string name="brief_rest">Pause %s</string>
 </resources>

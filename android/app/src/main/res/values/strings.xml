@@ -13,6 +13,10 @@
     <string name="avg_interval">Avg. interval</string>
     <string name="avg_duration">Avg. duration</string>
     <string name="avg_rest">Avg. rest</string>
+    <!-- Short averages for the collapsed notification -->
+    <string name="brief_interval">Every %s</string>
+    <string name="brief_duration">Contraction %s</string>
+    <string name="brief_rest">Rest %s</string>
     <string name="no_value" translatable="false">–</string>
     <string name="widget_preview_interval" translatable="false">5:20</string>
     <string name="widget_preview_duration" translatable="false">52 s</string>
