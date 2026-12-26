@@ -7,8 +7,11 @@ import android.app.Instrumentation;
 import android.app.UiAutomation;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Rect;
 import android.os.Bundle;
 import android.os.SystemClock;
+import android.view.InputDevice;
+import android.view.MotionEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.accessibility.AccessibilityWindowInfo;
 
@@ -88,12 +91,25 @@ public final class SmokeTest extends Instrumentation {
         throw new AssertionError("not on screen: " + text);
     }
 
+    /** Taps the middle of the element, like a finger. */
     private void click(String text) {
-        AccessibilityNodeInfo node = waitFor(text);
-        while (node != null && !node.isClickable()) node = node.getParent();
-        check(node != null && node.performAction(AccessibilityNodeInfo.ACTION_CLICK),
-                "cannot click: " + text);
+        waitFor(text);
+        SystemClock.sleep(1000); // let animations end, then take the final position
+        Rect at = new Rect();
+        waitFor(text).getBoundsInScreen(at);
+        long down = SystemClock.uptimeMillis();
+        touch(down, MotionEvent.ACTION_DOWN, at);
+        SystemClock.sleep(60);
+        touch(down, MotionEvent.ACTION_UP, at);
         SystemClock.sleep(1500);
+    }
+
+    private void touch(long down, int action, Rect at) {
+        MotionEvent event = MotionEvent.obtain(down, SystemClock.uptimeMillis(), action,
+                at.centerX(), at.centerY(), 0);
+        event.setSource(InputDevice.SOURCE_TOUCHSCREEN);
+        check(ui.injectInputEvent(event, true), "touch not accepted at " + at);
+        event.recycle();
     }
 
     private static AccessibilityNodeInfo find(AccessibilityNodeInfo node, Pattern pattern) {
