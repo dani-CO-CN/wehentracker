@@ -65,9 +65,9 @@ final class TimerNotification {
     /** One short line when collapsed, one line per value when expanded. Skips missing values. */
     private static void addAverages(Notification.Builder builder, Context texts,
             LogStore.Averages averages) {
-        long[] values = {averages.interval, averages.duration, averages.rest};
-        int[] brief = {R.string.brief_interval, R.string.brief_duration, R.string.brief_rest};
-        int[] full = {R.string.avg_interval, R.string.avg_duration, R.string.avg_rest};
+        long[] values = {averages.duration, averages.rest};
+        int[] brief = {R.string.brief_duration, R.string.brief_rest};
+        int[] full = {R.string.avg_duration, R.string.avg_rest};
         StringJoiner line = new StringJoiner(" · ");
         StringJoiner lines = new StringJoiner("\n");
         for (int i = 0; i < values.length; i++) {
