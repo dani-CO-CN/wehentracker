@@ -3,7 +3,7 @@ Ein einfacher Wehentracker, der wie eine Stoppuhr funktioniert. Tippe auf den gr
 * <b>Trend:</b> zeigt, ob die Wehen länger und die Abstände kürzer werden
 * <b>Überblick:</b> Wehen pro Stunde, durchschnittliche Dauer und durchschnittlicher Abstand der letzten 60 Minuten, dazu eine Zeitleiste
 * <b>Protokoll:</b> Beginn, Dauer, Pause und Abstand jeder Wehe, mit Rückgängig und Teilen als Text
-* <b>Widget:</b> laufende Zeit und Start-/Stopp-Knopf auf dem Startbildschirm und, wo Android es anbietet, auf dem Sperrbildschirm
+* <b>Widget:</b> laufende Zeit, durchschnittlicher Abstand, Dauer und Pause sowie ein Start-/Stopp-Knopf auf dem Startbildschirm und, wo Android es anbietet, auf dem Sperrbildschirm
 * <b>Benachrichtigung:</b> still, mit laufender Zeit und demselben Knopf (freiwillig)
 * Deutsch und Englisch, hell und dunkel
 

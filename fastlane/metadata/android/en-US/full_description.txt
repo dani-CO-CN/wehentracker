@@ -3,7 +3,7 @@ A simple contraction timer that works like a stopwatch. Tap the big button when 
 * <b>Trend:</b> shows whether contractions are getting longer and the intervals between them shorter
 * <b>Overview:</b> contractions per hour, average duration and average interval of the last 60 minutes, with a timeline
 * <b>Log:</b> start, duration, rest and interval of every contraction, with undo and sharing as text
-* <b>Widget:</b> running time and start/stop button on the home screen, and on the lock screen where Android offers lock screen widgets
+* <b>Widget:</b> running time, average interval, contraction time and rest time, and a start/stop button on the home screen, and on the lock screen where Android offers lock screen widgets
 * <b>Notification:</b> silent, with the running time and the same button (optional)
 * English and German, light and dark
 

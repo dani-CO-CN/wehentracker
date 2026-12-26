@@ -9,5 +9,8 @@
     <string name="stop">Wehe vorbei</string>
     <string name="share">Protokoll teilen</string>
     <string name="ready">Bereit</string>
-    <string name="widget_description">Zeigt die laufende Zeit und hält Beginn und Ende jeder Wehe fest</string>
+    <string name="widget_description">Zeigt laufende Zeit und Durchschnittswerte und hält Beginn und Ende jeder Wehe fest</string>
+    <string name="avg_interval">Ø Abstand</string>
+    <string name="avg_duration">Ø Dauer</string>
+    <string name="avg_rest">Ø Pause</string>
 </resources>

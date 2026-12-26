@@ -30,6 +30,19 @@ final class LogStore {
         }
     }
 
+    /** Averages of the latest contractions in milliseconds, -1 where there is no data yet. */
+    static final class Averages {
+        final long interval;
+        final long duration;
+        final long rest;
+
+        Averages(long interval, long duration, long rest) {
+            this.interval = interval;
+            this.duration = duration;
+            this.rest = rest;
+        }
+    }
+
     private LogStore() {}
 
     private static SharedPreferences prefs(Context context) {
@@ -55,6 +68,38 @@ final class LogStore {
         } catch (JSONException e) {
             return null;
         }
+    }
+
+    /** Averages of the latest three values each, like the current trend on the page. */
+    static Averages averages(Context context) {
+        long[] sum = new long[3];
+        int[] count = new int[3];
+        try {
+            JSONArray log = new JSONArray(load(context));
+            for (int i = log.length() - 1; i >= 0; i--) {
+                JSONObject item = log.getJSONObject(i);
+                long start = item.getLong("s");
+                if (!item.isNull("e")) add(sum, count, 1, item.getLong("e") - start);
+                if (i == 0) break;
+                JSONObject before = log.getJSONObject(i - 1);
+                add(sum, count, 0, start - before.getLong("s"));
+                if (!before.isNull("e")) add(sum, count, 2, start - before.getLong("e"));
+            }
+        } catch (JSONException e) {
+            return new Averages(-1, -1, -1);
+        }
+        return new Averages(average(sum[0], count[0]), average(sum[1], count[1]),
+                average(sum[2], count[2]));
+    }
+
+    private static void add(long[] sum, int[] count, int index, long value) {
+        if (count[index] == 3) return;
+        sum[index] += value;
+        count[index]++;
+    }
+
+    private static long average(long sum, int count) {
+        return count == 0 ? -1 : sum / count;
     }
 
     /**
