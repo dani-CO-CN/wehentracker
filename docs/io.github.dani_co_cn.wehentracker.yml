@@ -1,0 +1,26 @@
+Categories:
+  - Health Manager
+  - Stopwatch
+License: GPL-3.0-or-later
+AuthorName: dani-CO-CN
+WebSite: https://dani-co-cn.github.io/wehentracker/
+SourceCode: https://github.com/dani-CO-CN/wehentracker
+IssueTracker: https://github.com/dani-CO-CN/wehentracker/issues
+
+AutoName: Contraction timer
+
+RepoType: git
+Repo: https://github.com/dani-CO-CN/wehentracker.git
+
+Builds:
+  - versionName: '1.0'
+    versionCode: 1
+    commit: 0000000000000000000000000000000000000000
+    subdir: android/app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: '1.0'
+CurrentVersionCode: 1

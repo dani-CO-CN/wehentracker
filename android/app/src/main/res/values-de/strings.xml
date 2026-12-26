@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Wehentracker</string>
+    <string name="lang">de</string>
+    <string name="channel">Laufende Zeit</string>
+    <string name="running">Wehe läuft</string>
+    <string name="rest">Pause</string>
+    <string name="start">Wehe beginnt</string>
+    <string name="stop">Wehe vorbei</string>
+    <string name="share">Protokoll teilen</string>
+    <string name="ready">Bereit</string>
+    <string name="widget_description">Zeigt laufende Zeit und Durchschnittswerte und hält Beginn und Ende jeder Wehe fest</string>
+    <string name="avg_interval">Ø Abstand</string>
+    <string name="avg_duration">Ø Dauer</string>
+    <string name="avg_rest">Ø Pause</string>
+    <string name="brief_duration">Wehe %s</string>
+    <string name="brief_rest">Pause %s</string>
+</resources>

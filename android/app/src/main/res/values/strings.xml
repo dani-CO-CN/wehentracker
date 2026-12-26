@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Contraction timer</string>
+    <string name="lang">en</string>
+    <string name="channel">Running time</string>
+    <string name="running">Contraction</string>
+    <string name="rest">Rest</string>
+    <string name="start">Contraction starts</string>
+    <string name="stop">Contraction ends</string>
+    <string name="share">Share log</string>
+    <string name="ready">Ready</string>
+    <string name="widget_description">Shows the running time and averages, and records the start and end of each contraction</string>
+    <string name="avg_interval">Avg. interval</string>
+    <string name="avg_duration">Avg. duration</string>
+    <string name="avg_rest">Avg. rest</string>
+    <!-- Short averages for the collapsed notification -->
+    <string name="brief_duration">Contraction %s</string>
+    <string name="brief_rest">Rest %s</string>
+    <string name="no_value" translatable="false">–</string>
+    <string name="widget_preview_interval" translatable="false">5:20</string>
+    <string name="widget_preview_duration" translatable="false">52 s</string>
+    <string name="widget_preview_rest" translatable="false">4:28</string>
+    <string name="widget_preview_time" translatable="false">0:48</string>
+</resources>

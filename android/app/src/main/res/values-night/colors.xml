@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#171116</color>
+    <color name="rose">#e7799f</color>
+    <color name="teal">#5fc0bb</color>
+    <color name="card">#221a20</color>
+    <color name="ink">#f4eaf0</color>
+    <color name="mute">#b49fab</color>
+    <color name="on_button">#171116</color>
+</resources>
