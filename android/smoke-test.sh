@@ -37,6 +37,12 @@ for node in re.findall(r"<node [^>]*>", sys.stdin.read()):
         break
 ' "$1"
 }
+# Says what is on screen, for the log of a failed run
+describe() {
+  adb exec-out uiautomator dump /dev/tty 2>&1 | grep -oE '(text|content-desc)="[^"]+"|^ERROR.*|^Killed.*' | head -60 || true
+  adb shell dumpsys notification --noredact | grep -E "NotificationRecord|android.title=|android.text=" | head -30 || true
+  adb shell dumpsys window | grep -E "mCurrentFocus" || true
+}
 tap() {
   local at=""
   for _ in $(seq 30); do
@@ -44,7 +50,7 @@ tap() {
     [ -n "$at" ] && break
     sleep 2
   done
-  [ -n "$at" ] || { shot "missing"; fail "no element with text $1"; }
+  [ -n "$at" ] || { shot "missing"; describe; fail "no element with text $1"; }
   adb shell input tap $at
   sleep 3
 }
