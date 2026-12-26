@@ -1,0 +1,12 @@
+A simple contraction timer that works like a stopwatch. Tap the big button when a contraction starts and again when it ends. The rest until the next contraction is timed automatically.
+
+* <b>Trend:</b> shows whether contractions are getting longer and the intervals between them shorter
+* <b>Overview:</b> contractions per hour, average duration and average interval of the last 60 minutes, with a timeline
+* <b>Log:</b> start, duration, rest and interval of every contraction, with undo and sharing as text
+* <b>Widget:</b> running time and start/stop button on the home screen, and on the lock screen where Android offers lock screen widgets
+* <b>Notification:</b> silent, with the running time and the same button (optional)
+* English and German, light and dark
+
+Your data stays on your device. The app has no internet permission, no account, no ads and no tracking.
+
+The app only records times. It gives no medical advice and no alerts.

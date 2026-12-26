@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Contraction timer</string>
+    <string name="lang">en</string>
+    <string name="channel">Running time</string>
+    <string name="running">Contraction</string>
+    <string name="rest">Rest</string>
+    <string name="start">Contraction starts</string>
+    <string name="stop">Contraction ends</string>
+    <string name="share">Share log</string>
+    <string name="ready">Ready</string>
+    <string name="widget_description">Shows the running time and records the start and end of each contraction</string>
+    <string name="widget_preview_time" translatable="false">0:48</string>
+</resources>

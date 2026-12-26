@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# Starts the debug app on an emulator, records one contraction in the app and one from the
+# notification button, and checks the stored log. Needs ANDROID_HOME and hardware acceleration.
+set -euo pipefail
+cd "$(dirname "$0")"
+export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+app=io.github.dani_co_cn.wehentracker
+image="system-images;android-36;google_apis;x86_64"
+out=build/smoke
+mkdir -p "$out"
+
+{ yes || true; } | sdkmanager emulator "$image" >/dev/null
+echo no | avdmanager create avd --force -n smoke -k "$image" -d pixel_5
+emulator -avd smoke -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect >"$out/emulator.log" 2>&1 &
+trap 'adb logcat -d >"$out/logcat.txt" || true; adb emu kill || true' EXIT
+timeout 600 adb wait-for-device shell 'until [ "$(getprop sys.boot_completed)" = 1 ]; do sleep 2; done'
+
+fail() { echo "FAILED: $1"; exit 1; }
+shot() { adb exec-out screencap -p >"$out/$1.png"; }
+ui() { adb exec-out uiautomator dump /dev/tty 2>/dev/null; }
+# Prints the center of the first element with the given text
+find_text() {
+  ui | python3 -c '
+import re, sys
+for node in re.findall(r"<node [^>]*>", sys.stdin.read()):
+    if re.search(r"text=\"(%s)\"" % sys.argv[1], node):
+        x1, y1, x2, y2 = map(int, re.search(r"bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"", node).groups())
+        print((x1 + x2) // 2, (y1 + y2) // 2)
+        break
+' "$1"
+}
+tap() {
+  local at=""
+  for _ in $(seq 30); do
+    at=$(find_text "$1" || true)
+    [ -n "$at" ] && break
+    sleep 2
+  done
+  [ -n "$at" ] || { shot "missing"; fail "no element with text $1"; }
+  adb shell input tap $at
+  sleep 3
+}
+log() { adb shell run-as $app cat shared_prefs/log.xml | sed 's/&quot;/"/g' | grep -o '\[.*\]'; }
+expect() { log | grep -Eq "$1" || { log; shot "unexpected"; fail "$2"; }; }
+
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb shell pm grant $app android.permission.POST_NOTIFICATIONS
+adb shell am start -W -n $app/.MainActivity
+sleep 5
+shot 1-start
+tap '.*Contraction starts.*'
+shot 2-running
+expect '^\[\{"s":[0-9]+,"e":null\}\]$' "start in the app is not stored"
+adb shell input keyevent HOME
+adb shell cmd statusbar expand-notifications
+sleep 3
+shot 3-notification
+tap 'Contraction ends'
+expect '^\[\{"s":[0-9]+,"e":[0-9]+\}\]$' "end from the notification is not stored"
+shot 4-notification-rest
+adb shell cmd statusbar collapse
+adb shell am start -W -n $app/.MainActivity
+sleep 3
+shot 5-rest
+[ -n "$(find_text 'Rest')" ] || fail "the app does not show the change made in the notification"
+echo "OK"
