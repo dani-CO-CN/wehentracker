@@ -65,7 +65,7 @@ public final class SmokeTest extends Instrumentation {
         waitFor("Contraction \\d+ s|Avg\\. duration: \\d+ s");
         check(!LogStore.last(app).running(), "end from the notification is not stored");
 
-        open(app);
+        click("Rest"); // the notification itself opens the app
         waitFor("Resting since .*");
     }
 
