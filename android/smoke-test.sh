@@ -8,12 +8,20 @@ app=io.github.dani_co_cn.wehentracker
 image="system-images;android-36;google_apis;x86_64"
 out=build/smoke
 mkdir -p "$out"
+# avdmanager and emulator look in different default folders when XDG_CONFIG_HOME is set
+export ANDROID_AVD_HOME="$PWD/build/avd"
+mkdir -p "$ANDROID_AVD_HOME"
 
 { yes || true; } | sdkmanager emulator "$image" >/dev/null
 echo no | avdmanager create avd --force -n smoke -k "$image" -d pixel_5
 emulator -avd smoke -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect >"$out/emulator.log" 2>&1 &
-trap 'adb logcat -d >"$out/logcat.txt" || true; adb emu kill || true' EXIT
-timeout 600 adb wait-for-device shell 'until [ "$(getprop sys.boot_completed)" = 1 ]; do sleep 2; done'
+emulator=$!
+trap 'tail -20 "$out/emulator.log"; timeout 20 adb logcat -d >"$out/logcat.txt" || true; kill $emulator || true' EXIT
+for _ in $(seq 200); do
+  kill -0 $emulator 2>/dev/null || { echo "FAILED: the emulator stopped"; exit 1; }
+  [ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null)" = 1 ] && break
+  sleep 2
+done
 
 fail() { echo "FAILED: $1"; exit 1; }
 shot() { adb exec-out screencap -p >"$out/$1.png"; }
@@ -43,6 +51,7 @@ tap() {
 log() { adb shell run-as $app cat shared_prefs/log.xml | sed 's/&quot;/"/g' | grep -o '\[.*\]'; }
 expect() { log | grep -Eq "$1" || { log; shot "unexpected"; fail "$2"; }; }
 
+adb shell getprop ro.build.version.release
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb shell pm grant $app android.permission.POST_NOTIFICATIONS
 adb shell am start -W -n $app/.MainActivity
