@@ -143,7 +143,10 @@ public final class MainActivity extends Activity {
         }
     }
 
-    /** Asks when a contraction starts, so its time shows right after "Allow". Android asks at most twice. */
+    /**
+     * Asks when a contraction starts, so its time shows right after "Allow". Android asks at most
+     * twice.
+     */
     private void askForNotifications() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return;
         if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
