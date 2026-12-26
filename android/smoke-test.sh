@@ -23,7 +23,7 @@ for _ in $(seq 200); do
   sleep 2
 done
 
-fail() { echo "FAILED: $1"; exit 1; }
+fail() { echo "FAILED: $1"; shot failed; describe; exit 1; }
 shot() { adb exec-out screencap -p >"$out/$1.png"; }
 ui() { adb exec-out uiautomator dump /dev/tty 2>/dev/null; }
 # Prints the center of the first element with the given text
@@ -43,19 +43,24 @@ describe() {
   adb shell dumpsys notification --noredact | grep -E "NotificationRecord|android.title=|android.text=" | head -30 || true
   adb shell dumpsys window | grep -E "mCurrentFocus" || true
 }
-tap() {
+# Like find_text, but waits: reading the screen can fail while something on it is moving
+wait_text() {
   local at=""
-  for _ in $(seq 30); do
+  for _ in $(seq 20); do
     at=$(find_text "$1" || true)
-    [ -n "$at" ] && break
-    sleep 2
+    [ -n "$at" ] && { echo "$at"; return; }
+    sleep 1
   done
-  [ -n "$at" ] || { shot "missing"; describe; fail "no element with text $1"; }
+}
+tap() {
+  local at
+  at=$(wait_text "$1")
+  [ -n "$at" ] || fail "no element with text $1"
   adb shell input tap $at
   sleep 3
 }
 log() { adb shell run-as $app cat shared_prefs/log.xml | sed 's/&quot;/"/g' | grep -o '\[.*\]'; }
-expect() { log | grep -Eq "$1" || { log; shot "unexpected"; fail "$2"; }; }
+expect() { log | grep -Eq "$1" || { log; fail "$2"; }; }
 
 adb shell getprop ro.build.version.release
 adb install -r app/build/outputs/apk/debug/app-debug.apk
@@ -73,10 +78,10 @@ shot 3-notification
 tap 'Contraction ends'
 expect '^\[\{"s":[0-9]+,"e":[0-9]+\}\]$' "end from the notification is not stored"
 shot 4-notification-rest
-[ -n "$(find_text 'Contraction [0-9]+ s|Avg[.] duration: [0-9]+ s')" ] || fail "the notification does not show the average duration"
+[ -n "$(wait_text 'Contraction [0-9]+ s|Avg[.] duration: [0-9]+ s')" ] || fail "the notification does not show the average duration"
 adb shell cmd statusbar collapse
 adb shell am start -W -n $app/.MainActivity
 sleep 3
 shot 5-rest
-[ -n "$(find_text 'Rest')" ] || fail "the app does not show the change made in the notification"
+[ -n "$(wait_text 'Rest')" ] || fail "the app does not show the change made in the notification"
 echo "OK"
